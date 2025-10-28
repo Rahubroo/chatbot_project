@@ -1,0 +1,82 @@
+{
+  "dataset_name": "airbnb_metrics",
+  "tables": {
+    "quarterly_metrics": {
+      "description": "Main fact table containing all quarterly metrics",
+      "columns": {
+        "metric_id": {
+          "type": "STRING",
+          "description": "Unique identifier for the metric"
+        },
+        "quarter": {
+          "type": "STRING", 
+          "description": "Quarter identifier (e.g., 'Q1 2024')"
+        },
+        "year": {
+          "type": "INT64",
+          "description": "Year (e.g., 2024)"
+        },
+        "quarter_num": {
+          "type": "INT64",
+          "description": "Quarter number (1-4)"
+        },
+        "metric_category": {
+          "type": "STRING",
+          "description": "Category like 'Revenue', 'Bookings', 'Users', 'Occupancy'"
+        },
+        "metric_name": {
+          "type": "STRING",
+          "description": "Specific metric name like 'total_revenue', 'nights_booked'"
+        },
+        "metric_value": {
+          "type": "FLOAT64",
+          "description": "The actual metric value"
+        },
+        "unit": {
+          "type": "STRING",
+          "description": "Unit of measurement like 'USD', 'count', 'percentage'"
+        },
+        "region": {
+          "type": "STRING",
+          "description": "Geographic region (e.g., 'Global', 'North America')"
+        },
+        "created_at": {
+          "type": "TIMESTAMP",
+          "description": "When this record was created"
+        }
+      }
+    },
+    "metric_definitions": {
+      "description": "Metadata table explaining what each metric means",
+      "columns": {
+        "metric_id": {
+          "type": "STRING",
+          "description": "Unique identifier matching quarterly_metrics.metric_id"
+        },
+        "metric_name": {
+          "type": "STRING",
+          "description": "Human-readable metric name"
+        },
+        "description": {
+          "type": "STRING",
+          "description": "Detailed explanation of what this metric measures"
+        },
+        "calculation_method": {
+          "type": "STRING",
+          "description": "How this metric is calculated"
+        },
+        "category": {
+          "type": "STRING",
+          "description": "Business category this metric belongs to"
+        }
+      }
+    }
+  },
+  "sample_queries": [
+    "What was our total revenue in Q2 2024?",
+    "How many bookings did we have last quarter?",
+    "Compare revenue between Q1 and Q2 2024",
+    "What are our top performing metrics this year?",
+    "Show me occupancy rates by quarter"
+  ]
+}

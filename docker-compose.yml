@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # Redis for session management
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+  # BigQuery Chatbot API
+  chatbot-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/credentials.json
+      - GCP_PROJECT_ID=${GCP_PROJECT_ID}
+      - BIGQUERY_DATASET=${BIGQUERY_DATASET}
+      - API_KEY=${API_KEY:-demo-key-12345}
+    volumes:
+      - ./credentials.json:/app/credentials.json:ro
+      - ./data:/app/data
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  # Streamlit Chat Interface
+  chatbot-ui:
+    build: .
+    ports:
+      - "8501:8501"
+    command: ["python", "run_chat.py"]
+    environment:
+      - API_BASE_URL=http://chatbot-api:8000
+    depends_on:
+      - chatbot-api
+    restart: unless-stopped
+
+volumes:
+  redis_data:
